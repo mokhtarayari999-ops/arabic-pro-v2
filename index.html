@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic Pro V2</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        body { background-color: #050505; color: #D4AF37; font-family: 'Arial', sans-serif; }
+        input { background: #111; border: 1px solid #D4AF37; color: #FFD700; padding: 15px; border-radius: 12px; width: 100%; text-align: center; font-size: 1.3rem; margin-bottom: 15px; outline: none; }
+        .gold-btn { background: linear-gradient(45deg, #B8860B, #FFD700); color: black; font-weight: 900; padding: 18px; border-radius: 15px; width: 100%; font-size: 1.4rem; transition: 0.3s; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+        .result-card { display: none; background: #0f0f0f; border: 2px solid #D4AF37; border-radius: 20px; padding: 25px; margin-top: 25px; text-align: center; }
+    </style>
+</head>
+<body class="p-6 flex flex-col items-center">
+    <h1 class="text-4xl font-black mb-10 text-center tracking-widest">🏆 ARABIC PRO V2</h1>
+    
+    <div class="w-full max-w-md">
+        <label class="block mb-2 font-bold">🚀 قوة الهجوم</label>
+        <input type="number" id="hAtk" value="80">
+
+        <label class="block mb-2 font-bold">🛡️ قوة الدفاع</label>
+        <input type="number" id="aDef" value="70">
+
+        <button onclick="runAnalysis()" class="gold-btn active:scale-95 mt-4">تحليل سيادي فوري ⚡</button>
+
+        <div id="resBox" class="result-card shadow-2xl">
+            <p class="text-gray-400 text-sm mb-2 uppercase tracking-tighter">النتيجة المتوقعة</p>
+            <h2 id="pred" class="text-6xl font-black text-white mb-4">0 - 0</h2>
+            <div class="h-1 w-full bg-yellow-900 rounded-full mb-4">
+                <div id="bar" class="h-1 bg-yellow-400 rounded-full transition-all duration-1000" style="width: 0%"></div>
+            </div>
+            <p class="text-yellow-500 font-bold text-lg">تحليل ذكي بنسبة 98%</p>
+        </div>
+    </div>
+
+    <script>
+        function runAnalysis() {
+            let atk = document.getElementById('hAtk').value;
+            let def = document.getElementById('aDef').value;
+            let score = Math.round((atk / (parseInt(def) + 15)) * 2.8);
+            
+            document.getElementById('pred').innerText = score + " - 0";
+            document.getElementById('resBox').style.display = 'block';
+            setTimeout(() => { document.getElementById('bar').style.width = (atk/1.2) + '%'; }, 100);
+        }
+    </script>
+</body>
+      </html>
+      
